@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Only superseded commits in the same PR share a group; main evidence has a unique run ID.
 concurrency:
   group: privacyguard-ci-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
