@@ -8,12 +8,18 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Only superseded commits in the same PR share a group; main evidence has a unique run ID.
+concurrency:
+  group: privacyguard-ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   build:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    # Bound stalled builds without tightening normal compatibility checks.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
